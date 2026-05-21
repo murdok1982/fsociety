@@ -28,6 +28,9 @@
     <img src="https://img.shields.io/badge/LoRA-FF6F00?style=flat" />
     <img src="https://img.shields.io/badge/Q8_0-4CAF50?style=flat" />
     <img src="https://img.shields.io/badge/Licencia-MIT-yellow?style=flat" />
+    <a href="https://opensource.org/licenses/MIT">
+      <img src="https://img.shields.io/badge/License-MIT-yellow.svg" />
+    </a>
   </p>
 </div>
 
@@ -249,6 +252,9 @@ Copyright (c) 2026 Gustavo Lobato Clara
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files...
 ```
+
+---
+> 💡 **¿Trabajas con ciberseguridad, reversing o exploiting?** Prueba [fsociety](https://huggingface.co/murdok1982/fsociety), el modelo fine-tuned para estas tareas. Corre 100% local con Ollama.
 
 ---
 
