@@ -1,13 +1,13 @@
 # fsociety
 
-Modelo fine-tuned sobre **Google Gemma 4 E4B (8B)** para programación, exploiting y reversing.
+Modelo fine-tuned sobre **Qwen2.5-Coder-1.5B-Instruct** para ciberseguridad, exploiting y reversing.
 
 ## Stack
 
 | Capa | Tecnología |
 |------|-----------|
-| Base | Google Gemma 4 E4B (Apache 2.0) |
-| Fine-tuning | LoRA (r=32) en Colab T4/Pro |
+| Base | Qwen2.5-Coder-1.5B-Instruct |
+| Fine-tuning | LoRA (r=32) en Colab T4 |
 | Dataset | 169,258 ejemplos ChatML |
 | Cuantización | Q8_0 (GGUF) |
 | Inferencia local | Ollama |
@@ -31,10 +31,10 @@ Modelo fine-tuned sobre **Google Gemma 4 E4B (8B)** para programación, exploiti
 ## Instalación local con Ollama
 
 ```bash
-# Opcion A: Descargar el GGUF directamente
+# Opcion A: Desde HuggingFace (recomendado)
 ollama pull murdok1982/fsociety
 
-# Opcion B: Crear desde Modelfile
+# Opcion B: Desde GGUF local
 ollama create fsociety -f Modelfile
 ollama run fsociety
 ```
@@ -44,6 +44,14 @@ ollama run fsociety
 ```bash
 ollama run fsociety "Escribe una funcion en Python para busqueda binaria"
 ollama run fsociety "Analiza este codigo en busca de buffer overflow: ..."
+```
+
+## Chat con RAG
+
+El sistema incluye un asistente RAG que combina fsociety con una base vectorial de 22,536 chunks de documentación de seguridad (how2heap, exploitdb, Phrack, Ghidra, CTF writeups):
+
+```powershell
+python chat_rag.py
 ```
 
 ## Post-training (merge + GGUF)
