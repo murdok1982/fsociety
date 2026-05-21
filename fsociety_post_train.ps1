@@ -16,19 +16,21 @@ snapshot_download(repo_id='$($LORA_REPO)', local_dir=r'$($BASE_DIR)\lora')
 Write-Host "  -> Adapters en $BASE_DIR\lora"
 
 Write-Host "`n[2/5] Mergeando modelo base Qwen2.5-Coder-1.5B + LoRA..."
-Write-Host "  Requiere ~10GB RAM..."
-python -c @"
+  Write-Host "  Requiere ~10GB RAM..."
+  python -c @"
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 import os
 
+os.environ['HF_HUB_DISABLE_SYMLINKS_WARNING'] = '1'
+
 MODEL_ID = 'Qwen/Qwen2.5-Coder-1.5B-Instruct'
 LORA_PATH = r'$($BASE_DIR)\lora'
 MERGE_PATH = r'$($MERGE_DIR)'
 
-print('  Cargando modelo base...')
-model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float16, device_map='auto')
+print('  Cargando modelo base en CPU...')
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.float16, device_map={'': 'cpu'})
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
 print('  Cargando y mergeando adapters LoRA...')
@@ -36,6 +38,7 @@ model = PeftModel.from_pretrained(model, LORA_PATH)
 model = model.merge_and_unload()
 
 print('  Guardando modelo mergeado...')
+os.makedirs(MERGE_PATH, exist_ok=True)
 model.save_pretrained(MERGE_PATH, safe_serialization=True)
 tokenizer.save_pretrained(MERGE_PATH)
 print(f'  -> Modelo mergeado en {MERGE_PATH}')
