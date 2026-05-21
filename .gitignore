@@ -3,5 +3,15 @@ merged_fp16/
 lora/
 __pycache__/
 *.pyc
+# Environments
 .env
+.venv
+venv/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
