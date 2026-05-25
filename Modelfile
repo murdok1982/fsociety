@@ -1,4 +1,4 @@
-FROM fsociety-qwen.gguf
+FROM fsociety-v2-q4_k_m.gguf
 TEMPLATE """{{ if .System }}<|im_start|>system
 {{ .System }}<|im_end|>
 {{ end }}<|im_start|>user
